@@ -1,0 +1,6 @@
+{
+  "S001": {"model_a": [], "model_b": ["duration_mismatch", "missing_doctor"], "model_c": ["unsupported_addition"]},
+  "S002": {"model_b": ["pain_polarity"]},
+  "S003": {"model_a": [], "model_b": ["unit_mismatch"]},
+  "S013": {"model_b": []}
+}

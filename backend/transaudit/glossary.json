@@ -1,0 +1,162 @@
+{
+  "doctor": [
+    [
+      "طبيب",
+      "طبيبة",
+      "دكتور",
+      "دكتورة",
+      "أطباء"
+    ],
+    [
+      "doctor",
+      "doctors",
+      "physician",
+      "physicians",
+      "clinician",
+      "dr",
+      "specialist"
+    ]
+  ],
+  "nurse": [
+    [
+      "ممرض",
+      "ممرضة",
+      "ممرضات",
+      "تمريض"
+    ],
+    [
+      "nurse",
+      "nurses",
+      "nursing"
+    ]
+  ],
+  "appointment": [
+    [
+      "موعد",
+      "مواعيد"
+    ],
+    [
+      "appointment",
+      "appointments",
+      "booking",
+      "visit",
+      "slot",
+      "scheduled"
+    ]
+  ],
+  "insurance": [
+    [
+      "تأمين",
+      "تامين"
+    ],
+    [
+      "insurance",
+      "insurer",
+      "coverage",
+      "insured"
+    ]
+  ],
+  "pain": [
+    [
+      "ألم",
+      "الم",
+      "آلام",
+      "وجع"
+    ],
+    [
+      "pain",
+      "aches",
+      "ache",
+      "hurt",
+      "hurts",
+      "sore",
+      "painful",
+      "painless",
+      "discomfort"
+    ]
+  ],
+  "pharmacy": [
+    [
+      "صيدلية"
+    ],
+    [
+      "pharmacy",
+      "pharmacist",
+      "dispensary"
+    ]
+  ],
+  "medication": [
+    [
+      "دواء",
+      "دوائي",
+      "أدوية",
+      "علاج"
+    ],
+    [
+      "medication",
+      "medicine",
+      "drug",
+      "treatment",
+      "medicines",
+      "medications",
+      "prescription"
+    ]
+  ],
+  "emergency": [
+    [
+      "طوارئ"
+    ],
+    [
+      "emergency",
+      "er",
+      "ed"
+    ]
+  ],
+  "xray": [
+    [
+      "أشعة سينية",
+      "اشعة سينية"
+    ],
+    [
+      "x-ray",
+      "x ray",
+      "radiograph"
+    ]
+  ],
+  "blood_test": [
+    [
+      "تحليل الدم",
+      "فحص الدم",
+      "تحليل دم"
+    ],
+    [
+      "blood test",
+      "blood work",
+      "bloodwork",
+      "blood sample"
+    ]
+  ],
+  "surgery": [
+    [
+      "جراحة",
+      "عملية"
+    ],
+    [
+      "surgery",
+      "operation",
+      "procedure",
+      "surgical"
+    ]
+  ],
+  "allergy": [
+    [
+      "حساسية"
+    ],
+    [
+      "allergic",
+      "allergy",
+      "allergies",
+      "sensitivity"
+    ]
+  ]
+}

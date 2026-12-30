@@ -1,0 +1,15 @@
+services:
+  auditor:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - audits:/app/data
+    init: true
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  audits:

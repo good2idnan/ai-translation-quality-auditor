@@ -1,0 +1,81 @@
+name: Local auditor checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -c constraints.txt -e ".[dev]"
+      - run: ruff check backend tests examples scripts
+      - run: ruff format --check backend tests examples scripts
+      - run: python -m pytest -q
+      - run: transaudit compare --dataset examples/sample.csv --models model_a model_b model_c --out results
+      - run: transaudit validate --report results/report.json --labels examples/synthetic-labels.json --out validation.json
+      - run: transaudit regress --baseline results/report.json --report results/report.json --left model_a --right model_b --out changes.json
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test_only
+          POSTGRES_DB: audit_tests
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d audit_tests"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -c constraints.txt -e ".[dev,postgres]"
+      - run: python -m pytest tests/test_team.py::test_postgresql -q
+        env:
+          TRANSAUDIT_TEST_POSTGRES_URL: postgresql+psycopg://postgres:test_only@127.0.0.1:5432/audit_tests
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.12.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -c constraints.txt -e .
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npm run e2e
+        working-directory: frontend
+      - run: npm run e2e:team
+        working-directory: frontend
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config --quiet
+      - run: docker compose up --build --wait --wait-timeout 120
+      - run: curl -fsS http://127.0.0.1:8000/health
+      - run: curl -fsS http://127.0.0.1:8000/ | grep "AI Translation Quality Auditor"
+      - if: always()
+        run: docker compose down

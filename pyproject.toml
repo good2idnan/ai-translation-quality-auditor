@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transaudit"
+version = "0.4.0"
+description = "Local Arabic to English translation quality screening and human review"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.135.3", "pydantic==2.12.5", "pydantic-settings==2.13.1",
+  "SQLAlchemy==2.0.48", "openpyxl==3.1.5", "defusedxml==0.7.1",
+  "python-multipart==0.0.26", "uvicorn==0.44.0", "httpx==0.28.1"
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.6.0"]
+postgres = ["psycopg[binary]==3.2.10"]
+
+[project.scripts]
+transaudit = "transaudit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.setuptools.package-data]
+transaudit = ["glossary.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+
+[tool.ruff]
+line-length = 104
+target-version = "py311"
